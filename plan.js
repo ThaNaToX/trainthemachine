@@ -75,7 +75,7 @@ window.PLAN = {
         },
         {
           title: "Nacken · 5 min",
-          note: "Fünf Übungen, je 1 min. Bei Fragen: Dominik fragen.",
+          note: "Fünf Übungen, je 1 min. Bei Fragen: Trainer fragen.",
           items: [
             { name: "Kopf auf Boden rotieren", meta: "1 min", cue: "Knie und Hände auf dem Boden." },
             { name: "Kopf auf Boden rotieren", meta: "1 min", cue: "Knie in der Luft." },

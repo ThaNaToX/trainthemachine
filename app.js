@@ -359,7 +359,7 @@
     h += '<div class="field"><label class="label" for="note">Notiz (freiwillig)</label>';
     h += '<textarea class="input" id="note" data-input="note" maxlength="300">' + esc(w.note || "") + "</textarea></div>";
 
-    h += '<div class="field"><h2 class="label">Nachricht an Dominik</h2><p class="message" id="message">' + esc(buildMessage(n)) + "</p></div>";
+    h += '<div class="field"><h2 class="label">Nachricht an Trainer</h2><p class="message" id="message">' + esc(buildMessage(n)) + "</p></div>";
     h += '<a class="btn btn-accent" id="send" href="' + esc(waLink(n)) + '" target="_blank" rel="noopener">Per WhatsApp senden' + ICON.send + "</a>";
     h += '<button type="button" class="btn btn-ghost" data-action="copy">Text kopieren</button>';
     h += '<p class="toast" id="toast" role="status"></p>';

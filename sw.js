@@ -1,5 +1,5 @@
 /* Offline-Betrieb: Die App wird beim ersten Öffnen gespeichert und danach im Hintergrund aktualisiert. */
-var CACHE = "trainthemachine-v1";
+var CACHE = "trainthemachine-v2";
 var SHELL = [
   "./",
   "index.html",
@@ -7,9 +7,9 @@ var SHELL = [
   "plan.js",
   "app.js",
   "manifest.webmanifest",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/apple-touch-icon.png",
+  "icons/tm-192.png",
+  "icons/tm-512.png",
+  "icons/tm-180.png",
   "fonts/barlow-latin-400-normal.woff2",
   "fonts/barlow-latin-500-normal.woff2",
   "fonts/barlow-latin-600-normal.woff2",

@@ -398,6 +398,7 @@
     h += "</div></fieldset>";
     h += '<button type="button" class="btn btn-ghost" data-action="reset">Alle Häkchen löschen</button>';
     h += '<p class="small muted">Alles wird nur auf diesem Gerät gespeichert.</p>';
+    h += '<p class="small muted" id="version"></p>';
     h += "</div></details>";
     return h;
   }
@@ -440,6 +441,18 @@
       else a.removeAttribute("aria-current");
     });
     document.title = r.page === "training" ? sessionTitle(r.id) : r.page === "skills" ? "Skill-Leitern" : r.page === "basics" ? "Basics" : r.page === "bericht" ? "Wochenbericht" : "Train the Machine";
+    if (r.page === "bericht") showVersion();
+  }
+
+  /* Zeigt in den Einstellungen, welche Fassung auf diesem Gerät gespeichert ist (Nummer aus sw.js). */
+  function showVersion() {
+    if (!window.caches || !window.caches.keys) return;
+    window.caches.keys().then(function (keys) {
+      var nums = keys.map(function (k) { var m = /^trainthemachine-v(\d+)$/.exec(k); return m ? +m[1] : 0; });
+      var v = Math.max.apply(null, nums.concat([0]));
+      var el = document.getElementById("version");
+      if (el && v) el.textContent = "Version " + v;
+    }).catch(function () { /* ohne Anzeige weiter */ });
   }
 
   function applyAccent() {
@@ -593,8 +606,37 @@
   render();
 
   if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+    var sw = navigator.serviceWorker;
+    var registration = null;
+    var hadController = !!sw.controller;
+
+    /* Eine neue Fassung hat übernommen, während die App offen war: einmal neu laden.
+       Alle Einträge sind bereits gespeichert, es geht nichts verloren. */
+    sw.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      /* Direkt nach dem Start sind die Dateien schon frisch vom Server geladen: kein Neuladen nötig. */
+      if (window.performance && window.performance.now() < 8000) return;
+      var last = 0;
+      try { last = +window.sessionStorage.getItem("tm.reload") || 0; } catch (e) { /* ohne Schutz weiter */ }
+      if (Date.now() - last < 10000) return;
+      try { window.sessionStorage.setItem("tm.reload", String(Date.now())); } catch (e) { /* egal */ }
+      window.location.reload();
+    });
+
+    function checkForUpdate() {
+      if (registration) registration.update().catch(function () { /* kein Netz: später wieder */ });
+    }
+
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () { /* ohne Offline-Modus weiter */ });
+      sw.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        registration = reg;
+        checkForUpdate();
+      }).catch(function () { /* ohne Offline-Modus weiter */ });
+    });
+
+    /* Auf dem Handy bleibt die App oft tagelang im Hintergrund offen: beim Zurückkehren prüfen. */
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) checkForUpdate();
     });
   }
 })();

@@ -12,7 +12,9 @@ Trainingsplan Athletik × Krav Maga als kleine Web-App fürs Handy. Kein Server,
 
 ## Den Plan ändern
 
-Der ganze Plan steht in `plan.js`. Übungen, Links, Zeiten und Stufen werden nur dort angepasst. Nach dem Hochladen sieht man die Änderung beim übernächsten Öffnen der App, weil sie sich im Hintergrund aktualisiert.
+Der ganze Plan steht in `plan.js`. Übungen, Links, Zeiten und Stufen werden nur dort angepasst. 
+
+Bei jeder Änderung zusätzlich in `sw.js` die Nummer in `CACHE` um eins erhöhen (zum Beispiel von `v4` auf `v5`). Die App holt ihre Dateien beim Öffnen frisch vom Server, die Änderung ist also beim nächsten Start da. Eine App, die im Hintergrund offen geblieben ist, prüft beim Zurückkehren auf eine neue Nummer und lädt sich dann selbst neu. Welche Fassung auf einem Gerät läuft, steht im Bericht unter «Einstellungen».
 
 ## Online stellen mit GitHub Pages
 

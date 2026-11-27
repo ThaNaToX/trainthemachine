@@ -99,7 +99,7 @@ window.PLAN = {
           items: [
             { name: "Glute Bridge", meta: "2 × 12", cue: "Oben kurz halten. Zusatzgewicht optional.", video: "https://www.instagram.com/reel/DSNzUMfkScF/" },
             { name: "Hip Hinge mit leichter Kettlebell", meta: "2 × 12", cue: "Rücken lang, Hüfte nach hinten schieben.", video: "https://www.instagram.com/reel/DZ8xUhXtoYt/" },
-            { name: "Dead Hang an der Klimmzugstange", meta: "2 × 30 s", cue: "Schultern aktiv, nicht durchhängen.", video: "https://www.instagram.com/reel/DGnLtIwJ2FW/" },
+            { name: "Dead Hang an der Klimmzugstange", meta: "2 × 60 s", cue: "Schultern aktiv, nicht durchhängen.", video: "https://www.instagram.com/reel/DGnLtIwJ2FW/" },
             { name: "Wall Handstand Hold", meta: "2 × 20–30 s", cue: "Schultern aktiv, Bauch fest.", video: "https://www.instagram.com/reel/DHY52BLI0oa/" }
           ]
         },
@@ -129,9 +129,10 @@ window.PLAN = {
           ]
         },
         {
-          title: "Finisher · 5 min",
+          title: "Finisher · 8 min",
           items: [
-            { name: "Farmer Carry", meta: "3 × 30 Meter · 60 s Pause", cue: "Mit zwei Kettlebells. Mit einer: Suitcase Carry, Seite wechseln. Aufrecht bleiben, Schultern tief.", video: "https://www.instagram.com/reel/DbBFZxgi4DQ/" }
+            { name: "Farmer Carry", meta: "3 × 30 Meter · 60 s Pause", cue: "Mit zwei Kettlebells. Mit einer: Suitcase Carry, Seite wechseln. Aufrecht bleiben, Schultern tief.", video: "https://www.instagram.com/reel/DbBFZxgi4DQ/" },
+            { name: "Dead Hang Rekord", meta: "1 × so lange wie möglich", cue: "Zeit stoppen und im Bericht als Notiz eintragen. Schultern aktiv." }
           ]
         }
       ],
@@ -204,6 +205,22 @@ window.PLAN = {
         }
       ]
     }
+  },
+
+  /* Seite "Basics": nur zum Nachlesen, ohne Häkchen. */
+  basics: {
+    intro: "Training wirkt nur mit genug Essen und Schlaf. Das ist dein grösster Hebel für Fortschritt und gegen Verletzungen.",
+    tiles: [
+      { label: "Schlaf", value: "7–9 h", text: "pro Nacht" },
+      { label: "Protein", value: "1–2 g", text: "pro kg Körpergewicht und Tag" }
+    ],
+    cards: [
+      { title: "Kohlenhydrate", text: "Vor und nach jeder Einheit eine Portion." },
+      { title: "Viel essen", text: "Keine Diät und keine Kalorienreduktion während des Plans." },
+      { title: "Trinken", text: "Wasser zu jedem Training. Keine Energy Drinks nach 17:00." },
+      { title: "Kreatin", tag: "Optional", style: "optional", text: "Kreatin Monohydrat, 5 g pro Tag. Nur mit OK der Eltern." },
+      { title: "Warnzeichen", style: "alert", text: "Dauernd müde, oft krank oder keine Lust mehr aufs Training? Sag es deinem Trainer." }
+    ]
   },
 
   ladderRule: "Eine Stufe ist geschafft, wenn sie in zwei Einheiten hintereinander sauber gelingt.",

@@ -195,12 +195,29 @@ textarea.input { padding: 12px; min-height: 72px; resize: vertical; line-height:
 .swatch[aria-pressed="true"] { border-color: var(--text); }
 .toast { font-size: 14px; color: var(--muted); min-height: 19px; }
 
+/* Basics */
+.basics { display: flex; flex-direction: column; gap: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { padding: 16px; border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.tile-label { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tile-value { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--accent); }
+.tile p { font-size: 15px; line-height: 21px; }
+.info { padding: 16px; border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.info.optional { background: transparent; border: 2px dashed var(--outline); padding: 14px; }
+.info.alert { background: var(--surface-2); }
+.info-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.info-title { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1; text-transform: uppercase; }
+.info.alert .info-title { color: var(--accent); }
+.info-tag { flex: none; font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; color: var(--muted); }
+.info-text { font-size: 15px; line-height: 21px; color: #D9D5CC; }
+.info.alert .info-text { color: var(--text); }
+
 /* Navigation */
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--line); background: #16181B;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 480px; margin: 0 auto;
 }
 .nav[hidden] { display: none; }
 .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600; }

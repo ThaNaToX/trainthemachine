@@ -7,6 +7,7 @@ Trainingsplan Athletik × Krav Maga als kleine Web-App fürs Handy. Kein Server,
 - **Woche:** alle Trainings der Woche mit Häkchen, das heutige Training gross
 - **Training:** jede Einheit mit Übungen, Sätzen, Technik-Hinweisen und Video-Links
 - **Skills:** die drei Skill-Leitern mit je zehn Stufen
+- **Basics:** Schlaf, Essen und Trinken zum Nachlesen
 - **Bericht:** Wochenbericht, der sich als fertige Nachricht in WhatsApp öffnen lässt
 
 ## Den Plan ändern

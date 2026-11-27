@@ -305,6 +305,30 @@
     return h;
   }
 
+  /* ---------- Ansicht: Basics ---------- */
+
+  function renderBasics() {
+    var b = PLAN.basics || {};
+    var h = '<header><h1 class="title">Basics</h1></header>';
+    if (b.intro) h += '<p class="small muted">' + esc(b.intro) + "</p>";
+    h += '<div class="basics">';
+    if (b.tiles && b.tiles.length) {
+      h += '<div class="tiles">';
+      b.tiles.forEach(function (t) {
+        h += '<article class="tile"><h2 class="tile-label">' + esc(t.label) + '</h2><div class="tile-value">' + esc(t.value) + "</div><p>" + esc(t.text) + "</p></article>";
+      });
+      h += "</div>";
+    }
+    (b.cards || []).forEach(function (c) {
+      var cls = c.style === "optional" ? " optional" : c.style === "alert" ? " alert" : "";
+      h += '<article class="info' + cls + '"><div class="info-head"><h2 class="info-title">' + esc(c.title) + "</h2>";
+      if (c.tag) h += '<span class="info-tag">' + esc(c.tag) + "</span>";
+      h += '</div><p class="info-text">' + esc(c.text) + "</p></article>";
+    });
+    h += "</div>";
+    return h;
+  }
+
   /* ---------- Ansicht: Wochenbericht ---------- */
 
   function buildMessage(n) {
@@ -395,6 +419,7 @@
     var page = parts[0] || "woche";
     if (page === "training" && PLAN.sessions[parts[1]]) return { page: "training", id: parts[1] };
     if (page === "skills" || page === "bericht") return { page: page };
+    if (page === "basics" && PLAN.basics) return { page: page };
     return { page: "woche" };
   }
 
@@ -404,6 +429,7 @@
     if (view.week > cur) view.week = cur;
     var html = r.page === "training" ? renderTraining(r.id)
       : r.page === "skills" ? renderSkills()
+      : r.page === "basics" ? renderBasics()
       : r.page === "bericht" ? renderReport()
       : renderHome();
     app.className = "app" + (r.page === "training" ? " no-nav" : "");
@@ -413,7 +439,7 @@
       if (a.getAttribute("data-tab") === r.page) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    document.title = r.page === "training" ? sessionTitle(r.id) : r.page === "skills" ? "Skill-Leitern" : r.page === "bericht" ? "Wochenbericht" : "Train the Machine";
+    document.title = r.page === "training" ? sessionTitle(r.id) : r.page === "skills" ? "Skill-Leitern" : r.page === "basics" ? "Basics" : r.page === "bericht" ? "Wochenbericht" : "Train the Machine";
   }
 
   function applyAccent() {

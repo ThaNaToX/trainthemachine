@@ -1,5 +1,5 @@
 /* Offline-Betrieb: Die App wird beim ersten Öffnen gespeichert und danach im Hintergrund aktualisiert. */
-var CACHE = "trainthemachine-v2";
+var CACHE = "trainthemachine-v3";
 var SHELL = [
   "./",
   "index.html",
